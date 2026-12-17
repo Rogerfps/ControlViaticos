@@ -128,12 +128,12 @@ async function llamarGoogle(action, data = {}) {
 
     const contenido = await respuesta.text();
 
-    console.log('Respuesta Google:', {
-        status: respuesta.status,
-        ok: respuesta.ok,
-        contentType: respuesta.headers.get('content-type'),
-        urlFinal: respuesta.url
-    });
+console.log('DIAGNOSTICO GOOGLE:', {
+    status: respuesta.status,
+    contentType: respuesta.headers.get('content-type'),
+    urlFinal: respuesta.url,
+    respuesta: contenido.substring(0, 1500)
+});
 
     if (!respuesta.ok) {
         throw new Error(
