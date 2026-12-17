@@ -2,31 +2,74 @@
 /* ==========================================
    CONTROL DE VIATICOS - EL DAVID
    JAVASCRIPT PRINCIPAL
+   CONEXION DIRECTA CON GOOGLE APPS SCRIPT
 ========================================== */
 
-const API_URL = '/api/viaticos';
+// URL DE LA APLICACION WEB DE VIATICOS
+const API_URL = 'https://script.google.com/macros/s/AKfycbyzFxh0tEK8PRVFadPCAYrkZFmSiC6xt_IPctG50AO8P48TCcDYXD4IXMCKA7xSop9X2w/exec';
+
+// Sesion del usuario
+const SESSION_KEY = 'viaticos_token';
+
 
 /* ==========================================
-   COMUNICACION CON VERCEL
+   COMUNICACION CON GOOGLE APPS SCRIPT
 ========================================== */
 
 async function llamarAPI(action, datos = {}) {
 
-    const respuesta = await fetch(API_URL, {
-        method: 'POST',
-        credentials: 'same-origin',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-            action: action,
-            ...datos
-        })
-    });
+    const token = localStorage.getItem(SESSION_KEY);
 
-    const resultado = await respuesta.json();
+    const payload = {
+        action: action,
+        ...datos
+    };
 
-    if (!respuesta.ok || !resultado.correcto) {
+    // Adjuntar token en todas las operaciones
+    // excepto en el inicio de sesion.
+    if (action !== 'login' && token) {
+        payload.token = token;
+    }
+
+    let respuesta;
+
+    try {
+
+        respuesta = await fetch(API_URL, {
+            method: 'POST',
+
+            // Se utiliza el mismo método del programa anterior.
+            // No agregar Content-Type application/json:
+            // evita una solicitud CORS preflight.
+            body: JSON.stringify(payload)
+        });
+
+    } catch (error) {
+
+        console.error('Error de conexión con Google:', error);
+
+        throw new Error(
+            'No se pudo conectar con Google Apps Script. Comprueba tu conexión a Internet.'
+        );
+    }
+
+    let resultado;
+
+    try {
+
+        resultado = await respuesta.json();
+
+    } catch (error) {
+
+        console.error('Respuesta recibida:', respuesta);
+
+        throw new Error(
+            'Google Apps Script no devolvió una respuesta válida. Comprueba la implementación.'
+        );
+    }
+
+    if (!resultado.correcto) {
+
         throw new Error(
             resultado.mensaje || 'No se pudo completar la operación.'
         );
@@ -34,6 +77,7 @@ async function llamarAPI(action, datos = {}) {
 
     return resultado;
 }
+
 
 /* ==========================================
    MENSAJES
@@ -48,6 +92,7 @@ function mostrarMensaje(elemento, mensaje, tipo = 'error') {
     elemento.hidden = false;
 }
 
+
 function ocultarMensaje(elemento) {
 
     if (!elemento) return;
@@ -55,6 +100,7 @@ function ocultarMensaje(elemento) {
     elemento.hidden = true;
     elemento.textContent = '';
 }
+
 
 /* ==========================================
    INICIO DE SESION
@@ -68,12 +114,10 @@ function configurarLogin() {
 
     const botonesRol = document.querySelectorAll('.role-option');
     const campoRol = document.getElementById('loginRole');
-
     const campoPassword = document.getElementById('password');
 
     const boton = document.getElementById('loginButton');
     const textoBoton = document.getElementById('loginButtonText');
-
     const mensaje = document.getElementById('loginMessage');
 
     let rolSeleccionado = 'encargadas';
@@ -106,6 +150,7 @@ function configurarLogin() {
 
     });
 
+
     // Mostrar / ocultar contraseña
     const botonVer = document.getElementById('togglePassword');
 
@@ -125,6 +170,7 @@ function configurarLogin() {
         });
 
     }
+
 
     // Enviar credenciales
     formulario.addEventListener('submit', async event => {
@@ -155,6 +201,16 @@ function configurarLogin() {
                 password: password
             });
 
+            if (!resultado.token) {
+                throw new Error('Google no devolvió el token de sesión.');
+            }
+
+            // Guardar sesión
+            localStorage.setItem(
+                SESSION_KEY,
+                resultado.token
+            );
+
             if (resultado.rol === 'encargada') {
 
                 window.location.href = '/login.html';
@@ -165,8 +221,9 @@ function configurarLogin() {
 
             } else {
 
-                throw new Error('Tipo de acceso no reconocido.');
+                localStorage.removeItem(SESSION_KEY);
 
+                throw new Error('Tipo de acceso no reconocido.');
             }
 
         } catch (error) {
@@ -190,6 +247,7 @@ function configurarLogin() {
 
 }
 
+
 /* ==========================================
    VERIFICAR SESION
 ========================================== */
@@ -198,18 +256,27 @@ async function verificarAcceso(rolPermitido) {
 
     try {
 
+        const token = localStorage.getItem(SESSION_KEY);
+
+        if (!token) {
+            throw new Error('No existe una sesión activa.');
+        }
+
         const resultado = await llamarAPI('me');
 
         if (resultado.rol !== rolPermitido) {
 
-            window.location.replace('/');
+            throw new Error('No tienes permiso para acceder.');
 
-            return false;
         }
 
         return true;
 
     } catch (error) {
+
+        console.error('Error verificando sesión:', error);
+
+        localStorage.removeItem(SESSION_KEY);
 
         window.location.replace('/');
 
@@ -217,6 +284,7 @@ async function verificarAcceso(rolPermitido) {
     }
 
 }
+
 
 /* ==========================================
    CERRAR SESION
@@ -236,19 +304,24 @@ function configurarCerrarSesion() {
 
             await llamarAPI('logout');
 
+            localStorage.removeItem(SESSION_KEY);
+
             window.location.replace('/');
 
         } catch (error) {
 
             boton.disabled = false;
 
-            alert('No se pudo cerrar la sesión. Inténtalo nuevamente.');
+            alert(
+                'No se pudo cerrar la sesión. Inténtalo nuevamente.'
+            );
 
         }
 
     });
 
 }
+
 
 /* ==========================================
    CARGAR AGENTES
@@ -281,13 +354,19 @@ async function cargarAgentes() {
         });
 
         if (resultado.agentes.length === 0) {
-            throw new Error('No hay agentes activos registrados.');
+
+            throw new Error(
+                'No hay agentes activos registrados.'
+            );
+
         }
 
     } catch (error) {
 
         selector.innerHTML =
             '<option value="">No se pudieron cargar los agentes</option>';
+
+        console.error('Error cargando agentes:', error);
 
         alert(error.message);
 
@@ -298,6 +377,7 @@ async function cargarAgentes() {
     }
 
 }
+
 
 /* ==========================================
    SEMANA ACTUAL
@@ -310,8 +390,6 @@ function mostrarSemanaActual() {
 
     if (!elementoSemana || !elementoNumero) return;
 
-    // Semana ISO según fecha local del navegador.
-    // El servidor vuelve a calcularla al guardar.
     const ahora = new Date();
 
     const fecha = new Date(Date.UTC(
@@ -324,7 +402,9 @@ function mostrarSemanaActual() {
 
     fecha.setUTCDate(fecha.getUTCDate() + 4 - dia);
 
-    const inicio = new Date(Date.UTC(fecha.getUTCFullYear(), 0, 1));
+    const inicio = new Date(
+        Date.UTC(fecha.getUTCFullYear(), 0, 1)
+    );
 
     const semana = Math.ceil(
         (((fecha - inicio) / 86400000) + 1) / 7
@@ -336,6 +416,7 @@ function mostrarSemanaActual() {
     elementoNumero.textContent = semana;
 
 }
+
 
 /* ==========================================
    REGISTRAR VIATICOS
@@ -393,11 +474,13 @@ function configurarFormularioViaticos() {
         try {
 
             const resultado = await llamarAPI('register', {
-                data: {
-                    agenteID: agenteID,
-                    monto: montoValor,
-                    observaciones: observaciones.value.trim()
-                }
+
+                agenteID: agenteID,
+
+                monto: montoValor,
+
+                observaciones: observaciones.value.trim()
+
             });
 
             mensaje.textContent =
@@ -407,6 +490,12 @@ function configurarFormularioViaticos() {
             mensaje.hidden = false;
 
             formulario.reset();
+
+            const contador = document.getElementById('characterCount');
+
+            if (contador) {
+                contador.textContent = '0 / 500';
+            }
 
             await cargarAgentes();
 
@@ -425,6 +514,7 @@ function configurarFormularioViaticos() {
 
     });
 
+
     // Contador de observaciones
     const contador = document.getElementById('characterCount');
 
@@ -438,6 +528,7 @@ function configurarFormularioViaticos() {
         });
 
     }
+
 
     // Limpiar formulario
     const botonLimpiar = document.getElementById('clearFormButton');
@@ -457,6 +548,7 @@ function configurarFormularioViaticos() {
     }
 
 }
+
 
 /* ==========================================
    INICIALIZACION
