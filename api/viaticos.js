@@ -91,42 +91,81 @@ function eliminarCookie(res) {
    CONEXION CON GOOGLE APPS SCRIPT
 ========================================= */
 
+
 async function llamarGoogle(action, data = {}) {
 
     const url = process.env.GOOGLE_SCRIPT_URL;
     const secret = process.env.GOOGLE_SCRIPT_SECRET;
 
     if (!url || !secret) {
-        throw new Error('Falta configurar la conexión con Google.');
+        throw new Error(
+            'Falta configurar GOOGLE_SCRIPT_URL o GOOGLE_SCRIPT_SECRET en Vercel.'
+        );
     }
 
-    const respuesta = await fetch(url, {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'text/plain;charset=utf-8'
-        },
-        body: JSON.stringify({
-            secret: secret,
-            action: action,
-            data: data
-        }),
-        redirect: 'follow'
+    let respuesta;
+
+    try {
+        respuesta = await fetch(url, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'text/plain;charset=utf-8'
+            },
+            body: JSON.stringify({
+                secret: secret,
+                action: action,
+                data: data
+            }),
+            redirect: 'follow'
+        });
+    } catch (error) {
+        console.error('Fallo de conexión con Google:', error);
+
+        throw new Error(
+            'Vercel no pudo conectarse con Google Apps Script. Revisa la URL de la aplicación web.'
+        );
+    }
+
+    const contenido = await respuesta.text();
+
+    console.log('Respuesta Google:', {
+        status: respuesta.status,
+        ok: respuesta.ok,
+        contentType: respuesta.headers.get('content-type'),
+        urlFinal: respuesta.url
     });
 
     if (!respuesta.ok) {
-        throw new Error('Error al comunicarse con Google Apps Script.');
+        throw new Error(
+            `Google Apps Script respondió con HTTP ${respuesta.status}. Revisa los permisos y la URL de implementación.`
+        );
     }
 
-    const resultado = await respuesta.json();
+    let resultado;
+
+    try {
+        resultado = JSON.parse(contenido);
+    } catch (error) {
+        console.error(
+            'Google no devolvió JSON válido:',
+            contenido.substring(0, 500)
+        );
+
+        throw new Error(
+            'Google Apps Script no devolvió JSON válido. Revisa el despliegue de la aplicación web.'
+        );
+    }
 
     if (!resultado.correcto) {
         throw new Error(
-            resultado.mensaje || 'No se pudo completar la operación.'
+            resultado.mensaje ||
+            'Google recibió la solicitud, pero no pudo completar la operación.'
         );
     }
 
     return resultado;
 }
+
 
 /* =========================================
    CONTROLADOR PRINCIPAL
