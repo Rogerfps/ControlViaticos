@@ -1,0 +1,892 @@
+
+/* ==========================================
+   CONTROL DE VIATICOS - EL DAVID
+   ESTILOS GENERALES
+========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #173b70;
+    --primary-dark: #10294f;
+    --primary-light: #eaf1fb;
+    --accent: #3978d5;
+
+    --background: #f4f6fa;
+    --surface: #ffffff;
+
+    --text: #182235;
+    --text-secondary: #758198;
+    --border: #e5eaf1;
+
+    --success: #16a36a;
+    --danger: #dc4c4c;
+
+    --shadow:
+        0 25px 70px rgba(26, 44, 77, 0.09);
+
+    --radius: 18px;
+}
+
+/* ==========================================
+   REINICIO
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--background);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid rgba(57, 120, 213, 0.25);
+    outline-offset: 3px;
+}
+
+/* ==========================================
+   PANTALLA DE LOGIN
+========================================== */
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(57, 120, 213, 0.07),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 90% 90%,
+            rgba(23, 59, 112, 0.06),
+            transparent 35%
+        ),
+        #f4f6fa;
+}
+
+/* ==========================================
+   CONTENEDOR PRINCIPAL
+========================================== */
+
+.login-container {
+    width: 100%;
+    max-width: 1120px;
+    min-height: 660px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    background: var(--surface);
+
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 26px;
+
+    overflow: hidden;
+
+    box-shadow: var(--shadow);
+
+    animation: containerAppear 0.8s ease both;
+}
+
+@keyframes containerAppear {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================
+   PANEL IZQUIERDO
+========================================== */
+
+.login-brand {
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    padding: 58px 52px;
+
+    color: white;
+
+    background:
+        radial-gradient(
+            circle at 85% 15%,
+            rgba(67, 128, 213, 0.28),
+            transparent 36%
+        ),
+        linear-gradient(
+            145deg,
+            #142f59 0%,
+            #10294f 55%,
+            #0a1c38 100%
+        );
+}
+
+.brand-content {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* LOGO */
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.brand-logo-icon {
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 14px;
+
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+
+    color: white;
+
+    font-family: 'Manrope', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.brand-name {
+    display: block;
+
+    font-family: 'Manrope', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.brand-subtitle {
+    display: block;
+
+    margin-top: 4px;
+
+    color: rgba(255, 255, 255, 0.55);
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+}
+
+/* MENSAJE */
+
+.brand-message {
+    margin-top: auto;
+    margin-bottom: auto;
+
+    padding: 75px 0;
+}
+
+.brand-overline {
+    display: inline-block;
+
+    margin-bottom: 23px;
+
+    color: #8fb9f4;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.8px;
+}
+
+.brand-message h1 {
+    font-family: 'Manrope', sans-serif;
+
+    font-size: clamp(42px, 4vw, 57px);
+    font-weight: 800;
+
+    line-height: 1.13;
+    letter-spacing: -2.8px;
+}
+
+.brand-message h1 span {
+    color: #75a9f0;
+}
+
+.brand-message p {
+    max-width: 360px;
+
+    margin-top: 25px;
+
+    color: rgba(255, 255, 255, 0.68);
+
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* PIE DEL PANEL */
+
+.brand-footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: rgba(255, 255, 255, 0.65);
+
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.status-indicator {
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: #55d69a;
+
+    box-shadow: 0 0 12px rgba(85, 214, 154, 0.7);
+}
+
+/* DECORACION */
+
+.brand-decoration {
+    position: absolute;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    pointer-events: none;
+}
+
+.decoration-one {
+    width: 390px;
+    height: 390px;
+
+    right: -190px;
+    top: 90px;
+}
+
+.decoration-two {
+    width: 270px;
+    height: 270px;
+
+    right: -125px;
+    top: 150px;
+
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ==========================================
+   PANEL DERECHO
+========================================== */
+
+.login-form-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 55px 60px;
+
+    background: #ffffff;
+}
+
+.login-form-wrapper {
+    width: 100%;
+    max-width: 390px;
+}
+
+/* TITULOS */
+
+.form-heading {
+    margin-bottom: 36px;
+}
+
+.form-overline {
+    display: block;
+
+    margin-bottom: 12px;
+
+    color: var(--accent);
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+}
+
+.form-heading h2 {
+    font-family: 'Manrope', sans-serif;
+
+    font-size: 29px;
+    font-weight: 800;
+
+    letter-spacing: -1.1px;
+}
+
+.form-heading p {
+    margin-top: 11px;
+
+    color: var(--text-secondary);
+
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* ==========================================
+   FORMULARIO
+========================================== */
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 11px;
+
+    color: #344158;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* ==========================================
+   SELECTOR DE ROL
+========================================== */
+
+.role-selector {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.role-option {
+    min-height: 82px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 13px 11px;
+
+    text-align: left;
+
+    background: #ffffff;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    color: var(--text);
+
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.role-option:hover {
+    border-color: #a7bee0;
+    transform: translateY(-2px);
+}
+
+.role-option.active {
+    background: #f0f5fd;
+
+    border-color: var(--accent);
+
+    box-shadow:
+        0 0 0 2px rgba(57, 120, 213, 0.08);
+}
+
+.role-icon {
+    width: 36px;
+    height: 36px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    background: #f0f3f8;
+
+    color: #6d7d96;
+
+    transition: 0.25s ease;
+}
+
+.role-icon svg {
+    width: 19px;
+    height: 19px;
+}
+
+.role-option.active .role-icon {
+    background: #dce9fc;
+    color: var(--primary);
+}
+
+.role-option strong {
+    display: block;
+
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.role-option small {
+    display: block;
+
+    margin-top: 5px;
+
+    color: var(--text-secondary);
+
+    font-size: 9px;
+}
+
+/* ==========================================
+   CAMPO DE CONTRASEÑA
+========================================== */
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    width: 100%;
+    height: 51px;
+
+    padding: 0 50px 0 15px;
+
+    background: #fbfcfe;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    color: var(--text);
+
+    font-size: 13px;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+.password-wrapper input::placeholder {
+    color: #a7afbd;
+}
+
+.password-wrapper input:hover {
+    border-color: #c5d1e1;
+}
+
+.password-wrapper input:focus {
+    outline: none;
+
+    background: #ffffff;
+
+    border-color: var(--accent);
+
+    box-shadow:
+        0 0 0 4px rgba(57, 120, 213, 0.09);
+}
+
+.toggle-password {
+    position: absolute;
+
+    right: 13px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 30px;
+    height: 30px;
+
+    background: transparent;
+
+    border: none;
+
+    color: #8c98aa;
+
+    transition: color 0.2s ease;
+}
+
+.toggle-password:hover {
+    color: var(--primary);
+}
+
+.toggle-password svg {
+    width: 19px;
+    height: 19px;
+}
+
+/* ==========================================
+   MENSAJES DE ERROR
+========================================== */
+
+.login-message {
+    margin: -7px 0 20px;
+    padding: 12px 14px;
+
+    border-radius: 9px;
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.login-message.error {
+    display: block;
+
+    color: #a72e2e;
+
+    background: #fff1f1;
+
+    border: 1px solid #f5d0d0;
+}
+
+.login-message.success {
+    display: block;
+
+    color: #16734d;
+
+    background: #edfaf3;
+
+    border: 1px solid #c8edda;
+}
+
+/* ==========================================
+   BOTON DE INGRESO
+========================================== */
+
+.login-submit {
+    width: 100%;
+    height: 53px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    border: none;
+    border-radius: 10px;
+
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            110deg,
+            #173b70,
+            #2863b3
+        );
+
+    font-size: 13px;
+    font-weight: 700;
+
+    box-shadow:
+        0 8px 18px rgba(23, 59, 112, 0.17);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        filter 0.2s ease;
+}
+
+.login-submit:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 12px 24px rgba(23, 59, 112, 0.25);
+
+    filter: brightness(1.08);
+}
+
+.login-submit:active {
+    transform: translateY(0);
+}
+
+.login-submit:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+    transform: none;
+}
+
+.login-submit svg {
+    width: 17px;
+    height: 17px;
+
+    transition: transform 0.2s ease;
+}
+
+.login-submit:hover svg {
+    transform: translateX(4px);
+}
+
+/* ==========================================
+   SEGURIDAD
+========================================== */
+
+.login-security {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    margin-top: 27px;
+
+    color: #8793a5;
+
+    font-size: 10px;
+    font-weight: 500;
+}
+
+.login-security svg {
+    width: 15px;
+    height: 15px;
+
+    color: #6c9bdb;
+}
+
+/* ==========================================
+   PIE DE PAGINA
+========================================== */
+
+.login-bottom {
+    margin-top: 45px;
+
+    color: #b0b8c5;
+
+    text-align: center;
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+/* ==========================================
+   LOGO MOVIL
+========================================== */
+
+.mobile-logo {
+    display: none;
+}
+
+/* ==========================================
+   ANIMACIONES
+========================================== */
+
+.form-heading,
+#loginForm {
+    animation: formAppear 0.7s ease both;
+}
+
+#loginForm {
+    animation-delay: 0.12s;
+}
+
+@keyframes formAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================
+   RESPONSIVE TABLETS
+========================================== */
+
+@media (max-width: 1000px) {
+
+    .login-container {
+        max-width: 850px;
+        min-height: 620px;
+    }
+
+    .login-brand {
+        padding: 45px 35px;
+    }
+
+    .login-form-section {
+        padding: 45px 35px;
+    }
+
+    .brand-message h1 {
+        font-size: 44px;
+    }
+
+}
+
+/* ==========================================
+   RESPONSIVE MOVILES
+========================================== */
+
+@media (max-width: 700px) {
+
+    .login-page {
+        min-height: 100vh;
+        padding: 18px;
+    }
+
+    .login-container {
+        display: block;
+
+        min-height: auto;
+
+        max-width: 470px;
+
+        border-radius: 20px;
+    }
+
+    .login-brand {
+        display: none;
+    }
+
+    .login-form-section {
+        padding: 35px 25px 28px;
+    }
+
+    .login-form-wrapper {
+        max-width: 100%;
+    }
+
+    .mobile-logo {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+
+        margin-bottom: 35px;
+
+        font-family: 'Manrope', sans-serif;
+
+        color: var(--primary);
+
+        font-size: 14px;
+        font-weight: 800;
+        letter-spacing: 2px;
+    }
+
+    .mobile-logo .brand-logo-icon {
+        width: 40px;
+        height: 40px;
+
+        color: white;
+
+        background: var(--primary);
+
+        border: none;
+    }
+
+    .form-heading {
+        margin-bottom: 28px;
+    }
+
+    .form-heading h2 {
+        font-size: 26px;
+    }
+
+    .brand-message {
+        padding: 30px 0;
+    }
+
+    .login-bottom {
+        margin-top: 35px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .login-form-section {
+        padding: 30px 18px 25px;
+    }
+
+    .role-selector {
+        gap: 7px;
+    }
+
+    .role-option {
+        padding: 10px 7px;
+        gap: 7px;
+    }
+
+    .role-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .role-option strong {
+        font-size: 10px;
+    }
+
+    .role-option small {
+        font-size: 8px;
+    }
+
+}
+
+/* ==========================================
+   ACCESIBILIDAD
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}

@@ -1,0 +1,390 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f4f6fa">
+
+    <title>Registro de Viáticos | El David</title>
+
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+
+<body class="dashboard-page">
+
+    <div class="app-container">
+
+        <!-- =================================
+             BARRA SUPERIOR
+        ================================== -->
+
+        <header class="app-header">
+
+            <div class="app-brand">
+
+                <div class="app-logo">ED</div>
+
+                <div>
+                    <h1>EL DAVID</h1>
+                    <span>CONTROL DE VIÁTICOS</span>
+                </div>
+
+            </div>
+
+            <div class="header-right">
+
+                <div class="user-profile">
+
+                    <div class="user-avatar">E</div>
+
+                    <div class="user-information">
+                        <strong>Encargadas</strong>
+                        <small>Registro semanal</small>
+                    </div>
+
+                </div>
+
+                <button
+                    type="button"
+                    id="logoutButton"
+                    class="logout-button">
+
+                    <svg viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8">
+
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                        <path d="M16 17l5-5-5-5"/>
+                        <path d="M21 12H9"/>
+
+                    </svg>
+
+                    <span>Cerrar sesión</span>
+
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- =================================
+             CONTENIDO PRINCIPAL
+        ================================== -->
+
+        <main class="main-content">
+
+            <div class="page-heading">
+
+                <div>
+
+                    <span class="page-overline">
+                        GESTIÓN DE GASTOS
+                    </span>
+
+                    <h2>Registro de viáticos</h2>
+
+                    <p>
+                        Registra los gastos semanales de los agentes de ventas.
+                    </p>
+
+                </div>
+
+                <div class="page-status">
+
+                    <span class="status-dot"></span>
+
+                    Sistema activo
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================
+                 INFORMACIÓN DE LA SEMANA
+            ================================== -->
+
+            <section class="week-card">
+
+                <div class="week-icon">
+
+                    <svg viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7">
+
+                        <rect x="3" y="5" width="18" height="16" rx="2"/>
+                        <path d="M16 3v4M8 3v4M3 10h18"/>
+
+                    </svg>
+
+                </div>
+
+                <div class="week-information">
+
+                    <span>PERÍODO ACTUAL</span>
+
+                    <h3 id="currentWeek">
+                        Calculando semana...
+                    </h3>
+
+                    <p>
+                        El período se asigna automáticamente.
+                    </p>
+
+                </div>
+
+                <div class="week-badge">
+                    <span>SEMANA</span>
+                    <strong id="weekNumber">--</strong>
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 FORMULARIO DE VIÁTICOS
+            ================================== -->
+
+            <section class="form-card">
+
+                <div class="card-heading">
+
+                    <div>
+                        <h3>Nuevo reporte</h3>
+
+                        <p>
+                            Completa la información del agente.
+                        </p>
+                    </div>
+
+                    <span class="required-label">
+                        * Campos obligatorios
+                    </span>
+
+                </div>
+
+
+                <form id="viaticosForm">
+
+                    <!-- AGENTE -->
+
+                    <div class="input-group">
+
+                        <label for="agentSelect">
+                            Agente de ventas
+                            <span>*</span>
+                        </label>
+
+                        <div class="select-wrapper">
+
+                            <select
+                                id="agentSelect"
+                                name="agenteID"
+                                required>
+
+                                <option value="">
+                                    Selecciona un agente...
+                                </option>
+
+                            </select>
+
+                            <svg viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2">
+
+                                <path d="m6 9 6 6 6-6"/>
+
+                            </svg>
+
+                        </div>
+
+                        <small>
+                            Selecciona el agente al que corresponden los viáticos.
+                        </small>
+
+                    </div>
+
+
+                    <!-- MONTO -->
+
+                    <div class="input-group">
+
+                        <label for="amount">
+                            Total de viáticos
+                            <span>*</span>
+                        </label>
+
+                        <div class="amount-wrapper">
+
+                            <span class="currency-symbol">₡</span>
+
+                            <input
+                                type="number"
+                                id="amount"
+                                name="monto"
+                                placeholder="0"
+                                min="1"
+                                step="0.01"
+                                inputmode="decimal"
+                                required>
+
+                        </div>
+
+                        <small>
+                            Ingresa el monto total que se necesita pagar al agente.
+                        </small>
+
+                    </div>
+
+
+                    <!-- OBSERVACIONES -->
+
+                    <div class="input-group">
+
+                        <label for="observations">
+                            Observaciones
+                            <span class="optional-label">(Opcional)</span>
+                        </label>
+
+                        <textarea
+                            id="observations"
+                            name="observaciones"
+                            rows="4"
+                            maxlength="500"
+                            placeholder="Puedes agregar algún detalle sobre los viáticos..."></textarea>
+
+                        <div class="textarea-footer">
+                            <small>Información adicional del reporte.</small>
+                            <small id="characterCount">0 / 500</small>
+                        </div>
+
+                    </div>
+
+
+                    <!-- ESTADO INICIAL -->
+
+                    <div class="status-information">
+
+                        <div class="status-information-icon">
+
+                            <svg viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8">
+
+                                <circle cx="12" cy="12" r="9"/>
+                                <path d="M12 8v4l3 2"/>
+
+                            </svg>
+
+                        </div>
+
+                        <div>
+                            <strong>Estado del reporte</strong>
+                            <small>
+                                Todos los registros requieren aprobación de Karla.
+                            </small>
+                        </div>
+
+                        <span class="pending-badge">
+                            PENDIENTE
+                        </span>
+
+                    </div>
+
+
+                    <!-- MENSAJES -->
+
+                    <div
+                        id="viaticosMessage"
+                        class="form-message"
+                        role="alert"
+                        aria-live="polite"
+                        hidden>
+                    </div>
+
+
+                    <!-- BOTONES -->
+
+                    <div class="form-actions">
+
+                        <button
+                            type="reset"
+                            id="clearFormButton"
+                            class="secondary-button">
+
+                            Limpiar formulario
+
+                        </button>
+
+                        <button
+                            type="submit"
+                            id="registerButton"
+                            class="primary-button">
+
+                            <span id="registerButtonText">
+                                Registrar viáticos
+                            </span>
+
+                            <svg viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2">
+
+                                <path d="M5 12h14"/>
+                                <path d="m12 5 7 7-7 7"/>
+
+                            </svg>
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- =================================
+                 INFORMACIÓN INFERIOR
+            ================================== -->
+
+            <div class="bottom-information">
+
+                <div>
+
+                    <svg viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7">
+
+                        <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/>
+                        <path d="m9 12 2 2 4-4"/>
+
+                    </svg>
+
+                    <span>
+                        Información registrada de forma segura.
+                    </span>
+
+                </div>
+
+                <span>
+                    EL DAVID © 2026
+                </span>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
